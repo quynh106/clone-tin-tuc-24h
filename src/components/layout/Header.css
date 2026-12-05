@@ -1,3 +1,4 @@
+
 .site-header {
     width: 100%;
     background: #fff;
@@ -16,7 +17,6 @@
     text-decoration: none;
 }
 
-
 /* THANH MENU */
 .site-header__menu {
     display: flex;
@@ -34,6 +34,15 @@
     border-bottom: 1px solid #eee;
 
     box-sizing: border-box;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* LINK TRONG MENU */
+.site-header__menu a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
 }
 
 /* TỪNG MỤC MENU */

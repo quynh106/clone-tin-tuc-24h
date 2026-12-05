@@ -1,82 +1,92 @@
 
+import { useEffect } from "react";
 import { useLocation, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+
 import { parseArticleUrl } from "../../utils/parseArticleUrl";
 import { useArticle } from "../../hooks/useArticle";
+import { getCategoryById } from "../../config/categories";
+
 import Loading from "../../components/common/Loading";
 import ErrorBox from "../../components/common/ErrorBox";
-import ArticleCard from "../../components/common/ArticleCard";
-import "./ArticlePage.css";
+
+import { selectCurrentUser } from "../../store/authSlice";
+import { addViewed } from "../../store/viewedSlice";
+
+import ArticleHeader from "./components/ArticleHeader";
+import ArticleBody from "./components/ArticleBody";
+import RelatedNews from "./components/RelatedNews";
+import ArticleSidebar from "./components/ArticleSidebar";
+import ArticleBottom from "./components/ArticleBottom";
+
+import styles from "./article.module.css";
 
 export default function ArticlePage() {
     const { articleSlug } = useParams();
     const location = useLocation();
 
     const { categoryId, articleId } = parseArticleUrl(articleSlug);
-    const { status, article, related } = useArticle(categoryId, articleId);
+
+    const { status, article, related } = useArticle(
+        categoryId,
+        articleId
+    );
 
     const shown = location.state?.article ?? article;
+    const category = getCategoryById(categoryId);
 
-    if (!shown && status === "loading") return <Loading />;
+    const dispatch = useDispatch();
+    const user = useSelector(selectCurrentUser);
 
-    if (!shown && status === "error") {
-        return <ErrorBox message="Không tải được bài viết." />;
-    }
+    // Lưu lịch sử bài viết đã xem
+    useEffect(() => {
+        if (user && shown) {
+            dispatch(
+                addViewed({
+                    email: user.email,
+                    article: shown,
+                })
+            );
+        }
+    }, [dispatch, user, shown]);
 
-    if (!shown) {
-        return (
+    // Xử lý trạng thái tải dữ liệu
+    let content;
+
+    if (!shown && status === "loading") {
+        content = <Loading />;
+    } else if (!shown && status === "error") {
+        content = (
+            <ErrorBox message="Không tải được bài viết." />
+        );
+    } else if (!shown) {
+        content = (
             <ErrorBox message="Bài đã ra khỏi feed. Bạn có thể đọc bài gốc trên 24h." />
+        );
+    } else {
+        content = (
+            <>
+                <div className={styles.main}>
+                    <ArticleHeader
+                        article={shown}
+                        category={category}
+                    />
+
+                    <ArticleBody article={shown} />
+
+                    <RelatedNews items={related} />
+
+                    <ArticleBottom currentId={shown.id} />
+                </div>
+
+                <ArticleSidebar currentId={shown.id} />
+            </>
         );
     }
 
     return (
-        <main className="article-page">
-            <article className="article-content">
-
-                <h1 className="article-title">
-                    {shown.title}
-                </h1>
-
-                {shown.pubDate && (
-                    <time className="article-date">
-                        {new Date(shown.pubDate).toLocaleString("vi-VN")}
-                    </time>
-                )}
-
-                {shown.image && (
-                    <img
-                        className="article-image"
-                        src={shown.image}
-                        alt={shown.title}
-                    />
-                )}
-
-                <p className="article-summary">
-                    {shown.summary}
-                </p>
-
-                <a
-                    className="article-original-link"
-                    href={shown.url}
-                    target="_blank"
-                    rel="noreferrer"
-                >
-                    Đọc bài gốc trên 24h
-                </a>
-
-            </article>
-
-            <section className="related-articles">
-                <h2>Tin liên quan</h2>
-
-                {related.map((a) => (
-                    <ArticleCard
-                        key={a.id}
-                        article={a}
-                        variant="horizontal"
-                        showSummary
-                    />
-                ))}
-            </section>
+        <main className={styles.page}>
+            {content}
         </main>
     );
 }
