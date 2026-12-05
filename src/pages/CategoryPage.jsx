@@ -55,7 +55,7 @@ function CategoryPage() {
                 </div>
             </header>
 
-            /* THANH DANH MỤC */
+            {/* THANH DANH MỤC */}
             <div className="category-navigation">
                 <a href="#">Trang chủ</a>
                 <a href="#">Thời sự</a>
@@ -66,8 +66,8 @@ function CategoryPage() {
                 <a href="#">Công nghệ</a>
             </div>
 
-            /* NỘI DUNG CHÍNH */
-            <main className="category-container">
+            {/* NỘI DUNG CHÍNH */}
+            <main className="category-containpm run devner">
 
                 <div className="category-breadcrumb">
                     Trang chủ / Tin tức / Thời sự
