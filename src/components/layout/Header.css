@@ -16,42 +16,64 @@
     text-decoration: none;
 }
 
+
+/* THANH MENU */
 .site-header__menu {
     display: flex;
-    gap: 20px;
-    padding: 12px 20px;
+    align-items: stretch;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 1200px;
+    min-height: 58px;
+
+    margin: 0 auto;
+    padding: 0 20px;
+
     border-top: 1px solid #eee;
     border-bottom: 1px solid #eee;
+
+    box-sizing: border-box;
 }
 
-.site-header__menu a {
-    color: #333;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.site-header__menu {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    padding: 0 20px;
-    min-height: 48px;
-    overflow-x: auto;
-    white-space: nowrap;
-}
-
+/* TỪNG MỤC MENU */
 .menu-link {
-    display: inline-flex;
+    display: flex;
+    flex: 1;
     align-items: center;
-    padding: 14px 12px;
+    justify-content: center;
+
+    padding: 14px 8px;
+
     color: #333;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
     text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+
     border-right: 1px solid #eee;
     transition: color 0.2s;
 }
 
+.menu-link:last-child {
+    border-right: none;
+}
+
 .menu-link:hover {
     color: #d71920;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .site-header__menu {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 10px;
+    }
+
+    .menu-link {
+        flex: 0 0 auto;
+        padding: 14px 16px;
+    }
 }
