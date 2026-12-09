@@ -1,0 +1,124 @@
+
+/* FOOTER */
+.footer {
+    width: 100%;
+    margin-top: 50px;
+    background: #ffffff;
+    border-top: 4px solid #168447;
+    color: #333;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px 18px;
+}
+
+/* Bố cục các cột */
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 35px;
+}
+
+/* Thương hiệu 24H */
+.footer-brand h2 {
+    display: inline-block;
+    color: #168447;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 0 0 16px;
+}
+
+.footer-brand p {
+    max-width: 380px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Các cột thông tin */
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #159447;
+    margin: 5px 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #168447;
+}
+
+.footer-column a {
+    color: #555;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #168447;
+    transform: translateX(4px);
+}
+
+/* Phần bản quyền */
+.footer-bottom {
+    border-top: 1px solid #e2eee6;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .footer-container {
+        padding: 35px 20px 18px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-brand h2 {
+        font-size: 25px;
+    }
+
+    .footer-column h3 {
+        font-size: 13px;
+    }
+
+    .footer-column a {
+        font-size: 13px;
+    }
+}
