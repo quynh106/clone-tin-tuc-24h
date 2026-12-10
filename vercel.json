@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    {
+      "source": "/rss/:path*",
+      "destination": "https://cdn.24h.com.vn/upload/rss/:path*"
+    },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
