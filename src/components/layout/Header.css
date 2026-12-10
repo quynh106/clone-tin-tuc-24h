@@ -1,311 +1,310 @@
-
 .site-header {
-    width: 100%;
-    background: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    position: relative;
-    z-index: 100;
+  width: 100%;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 /* =========================
    TẦNG 1: THANH TRÊN
 ========================= */
 .header-top {
-    width: 100%;
-    background: #ffffff;
-    border-bottom: 1px solid #eeeeee;
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
 }
 
 .header-top__container {
-    max-width: 1340px;
-    min-height: 64px;
-    margin: 0 auto;
-    padding: 0 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
+  max-width: 1340px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
 }
 
 /* LOGO */
 .header-logo {
-    min-width: 105px;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    text-decoration: none;
-    white-space: nowrap;
+  min-width: 105px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
 .header-logo__main {
-    color: #168447;
-    font-size: 34px;
-    font-weight: 900;
-    letter-spacing: -2px;
+  color: #168447;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -2px;
 }
 
 .header-logo__sub {
-    color: #168447;
-    font-size: 18px;
-    font-weight: 800;
+  color: #168447;
+  font-size: 18px;
+  font-weight: 800;
 }
 
 .header-logo small {
-    width: 100%;
-    margin-top: -4px;
-    color: #777777;
-    font-size: 8px;
-    text-align: center;
+  width: 100%;
+  margin-top: -4px;
+  color: #777777;
+  font-size: 8px;
+  text-align: center;
 }
 
 /* ĐƯỜNG PHÂN CÁCH */
 .header-top__divider {
-    width: 1px;
-    height: 40px;
-    background: #e5e5e5;
+  width: 1px;
+  height: 40px;
+  background: #e5e5e5;
 }
 
 /* TIỆN ÍCH */
 .header-utilities {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    gap: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 25px;
 }
 
 .utility-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #444444;
-    font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #444444;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .utility-icon {
-    font-size: 19px;
+  font-size: 19px;
 }
 
 /* TÌM KIẾM */
 .header-search {
-    width: 220px;
-    height: 38px;
-    padding: 0 12px;
-    display: flex;
-    align-items: center;
-    border: 1px solid #dddddd;
-    border-radius: 25px;
-    background: #ffffff;
+  width: 220px;
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 25px;
+  background: #ffffff;
 }
 
 .header-search input {
-    width: 100%;
-    min-width: 0;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: #333333;
-    font-size: 13px;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #333333;
+  font-size: 13px;
 }
 
 .header-search input::placeholder {
-    color: #888888;
+  color: #888888;
 }
 
 .header-search button {
-    border: none;
-    background: transparent;
-    color: #777777;
-    font-size: 24px;
-    cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #777777;
+  font-size: 24px;
+  cursor: pointer;
 }
 
 /* ĐĂNG NHẬP */
 .header-login {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding-left: 18px;
-    border-left: 1px solid #eeeeee;
-    color: #444444;
-    font-size: 14px;
-    white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 18px;
+  border-left: 1px solid #eeeeee;
+  color: #444444;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .header-login__icon {
-    color: #888888;
-    font-size: 23px;
+  color: #888888;
+  font-size: 23px;
 }
 
 /* =========================
    TẦNG 2: MENU XANH
 ========================= */
 .header-nav {
-    width: 100%;
-    background: #7cb342;
+  width: 100%;
+  background: #7cb342;
 }
 
 .header-nav__container {
-    max-width: 1340px;
-    min-height: 46px;
-    margin: 0 auto;
-    padding: 0 15px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
+  max-width: 1340px;
+  min-height: 46px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
 }
 
 /* NÚT MENU */
 .header-menu-button {
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: #ffffff;
-    font-size: 25px;
-    cursor: pointer;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
 }
 
 /* ĐƯỜNG PHÂN CÁCH MENU */
 .header-nav__divider {
-    width: 1px;
-    height: 25px;
-    background: rgba(255, 255, 255, 0.6);
+  width: 1px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 /* TRANG CHỦ */
 .header-home {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-size: 27px;
-    text-decoration: none;
-    padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 27px;
+  text-decoration: none;
+  padding: 5px;
 }
 
 /* DANH SÁCH CHUYÊN MỤC */
 
 .header-category-list {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex: 1;
-    min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .header-category-list::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .header-category-link {
-    flex: 0 0 auto;
-    padding: 15px 5px;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 0.2s ease;
+  flex: 0 0 auto;
+  padding: 15px 5px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .header-category-link:hover {
-    color: #e8f5d8;
+  color: #e8f5d8;
 }
-
 
 .header-category-list::-webkit-scrollbar {
-    display: none;
+  display: none;
 }
 
 .header-category-link {
-    padding: 15px 0;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 0.2s ease;
+  padding: 15px 0;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .header-category-link:hover {
-    color: #e8f5d8;
+  color: #e8f5d8;
 }
 
 /* =========================
    TABLET
 ========================= */
 @media (max-width: 1000px) {
-    .header-top__container {
-        gap: 12px;
-    }
+  .header-top__container {
+    gap: 12px;
+  }
 
-    .header-utilities {
-        gap: 12px;
-    }
+  .header-utilities {
+    gap: 12px;
+  }
 
-    .header-search {
-        width: 180px;
-    }
+  .header-search {
+    width: 180px;
+  }
 
-    .header-category-list {
-        gap: 18px;
-    }
+  .header-category-list {
+    gap: 18px;
+  }
 }
 
 /* =========================
    MOBILE
 ========================= */
 @media (max-width: 600px) {
-    .header-top__container {
-        min-height: 60px;
-        padding: 8px 12px;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
+  .header-top__container {
+    min-height: 60px;
+    padding: 8px 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
 
-    .header-logo {
-        min-width: 95px;
-    }
+  .header-logo {
+    min-width: 95px;
+  }
 
-    .header-logo__main {
-        font-size: 28px;
-    }
+  .header-logo__main {
+    font-size: 28px;
+  }
 
-    .header-logo__sub {
-        font-size: 16px;
-    }
+  .header-logo__sub {
+    font-size: 16px;
+  }
 
-    .header-top__divider,
-    .header-utilities,
-    .header-login {
-        display: none;
-    }
+  .header-top__divider,
+  .header-utilities,
+  .header-login {
+    display: none;
+  }
 
-    .header-search {
-        flex: 1;
-        width: auto;
-        min-width: 120px;
-    }
+  .header-search {
+    flex: 1;
+    width: auto;
+    min-width: 120px;
+  }
 
-    .header-nav__container {
-        min-height: 44px;
-        padding: 0 12px;
-        gap: 12px;
-    }
+  .header-nav__container {
+    min-height: 44px;
+    padding: 0 12px;
+    gap: 12px;
+  }
 
-    .header-category-list {
-        gap: 18px;
-    }
+  .header-category-list {
+    gap: 18px;
+  }
 
-    .header-category-link {
-        padding: 14px 0;
-        font-size: 12px;
-    }
+  .header-category-link {
+    padding: 14px 0;
+    font-size: 12px;
+  }
 }
