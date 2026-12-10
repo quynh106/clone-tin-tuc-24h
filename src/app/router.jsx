@@ -9,6 +9,8 @@ import MainLayout from "../layouts/MainLayout";
 import ProfilePage from "../pages/account/ProfilePage";
 import ArticleListPage from "../pages/account/ArticleListPage";
 
+import SearchPage from "../pages/search/SearchPage";
+
 export default function AppRouter() {
   return (
     <Routes>
@@ -24,6 +26,8 @@ export default function AppRouter() {
           path="/tin-bai-da-xem.html"
           element={<ArticleListPage kind="viewed" />}
         />
+
+        <Route path="/tim-kiem" element={<SearchPage />} />
 
         <Route path="/:categorySlug/:articleSlug" element={<ArticlePage />} />
         <Route path="/:categoryPage" element={<CategoryPage />} />

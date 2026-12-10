@@ -1,9 +1,18 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { CATEGORIES } from "../../config/categories";
 import "./Header.css";
 import AccountMenu from "../auth/AccountMenu";
+import { useState } from "react";
 
 export default function Header() {
+  const navigate = useNavigate();
+  const [keyword, setKeyword] = useState("");
+  const search = (e) => {
+    e.preventDefault();
+    const k = keyword.trim();
+    if (k) navigate(`/tim-kiem?q=${encodeURIComponent(k)}`);
+  };
+
   return (
     <header className="site-header">
       {/* TẦNG 1: THÔNG TIN VÀ TIỆN ÍCH */}
@@ -34,14 +43,13 @@ export default function Header() {
             </div>
           </div>
 
-          <form
-            className="header-search"
-            onSubmit={(event) => event.preventDefault()}
-          >
+          <form className="header-search" onSubmit={search}>
             <input
               type="search"
               placeholder="Nhập tin tức cần tìm"
               aria-label="Nhập tin tức cần tìm"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
             />
             <button type="submit" aria-label="Tìm kiếm">
               ⌕
