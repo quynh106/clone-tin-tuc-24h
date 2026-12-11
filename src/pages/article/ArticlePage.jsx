@@ -59,9 +59,20 @@ export default function ArticlePage() {
         content = (
             <ErrorBox message="Không tải được bài viết." />
         );
-    } else if (!shown) {
+        } else if (!shown) {
         content = (
-            <ErrorBox message="Bài đã ra khỏi feed. Bạn có thể đọc bài gốc trên 24h." />
+            <div>
+                <ErrorBox message="Bài đã ra khỏi feed." />
+                <p style={{ textAlign: "center", marginTop: 12 }}>
+                    <a
+                        href={`https://www.24h.com.vn${location.pathname}`}
+                        target="_blank"
+                        rel="noreferrer"
+                    >
+                        Đọc bài gốc trên 24h
+                    </a>
+                </p>
+            </div>
         );
     } else {
         content = (

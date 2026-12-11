@@ -4,6 +4,10 @@
       "source": "/rss/:path*",
       "destination": "https://cdn.24h.com.vn/upload/rss/:path*"
     },
+    {
+      "source": "/site/:path*",
+      "destination": "https://www.24h.com.vn/:path*"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
