@@ -3,7 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import HomePage from "../pages/home/HomePage";
 import CategoryPage from "../pages/category/CategoryPage";
 import ArticlePage from "../pages/article/ArticlePage";
-import NotFoundPage from "../pages/NotFoundPage";
+import NotFoundPage from "../pages/search/NotFoundPage.jsx";
 import MainLayout from "../layouts/MainLayout";
 
 import ProfilePage from "../pages/account/ProfilePage";

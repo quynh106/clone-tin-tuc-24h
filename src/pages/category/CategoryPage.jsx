@@ -1,250 +1,147 @@
-
-import { useEffect, useMemo, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 
 import { getCategoryByPath } from "../../config/categories";
-import { fetchFeed } from "../../services/rssClient";
-
+import { useFeed } from "../../hooks/useFeed";
+import { loadFeed } from "../../store/feedSlice";
+import ArticleCard from "../../components/common/ArticleCard";
+import SectionTitle from "../../components/common/SectionTitle";
+import SidebarList from "../../components/common/SidebarList";
+import Loading from "../../components/common/Loading";
+import ErrorBox from "../../components/common/ErrorBox";
+import NotFoundPage from "../search/NotFoundPage";
 import "./category-page.css";
 
-function formatDate(date) {
-    if (!date) return "";
-
-    const value = new Date(date);
-
-    if (Number.isNaN(value.getTime())) return "";
-
-    return value.toLocaleString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-    });
-}
-
-function getArticlePath(article, category) {
-    const originalUrl = article.url || "";
-    const articleSlug = originalUrl.split("?")[0].split("/").pop();
-
-    // ArticlePage cần URL bài viết có dạng -c{id}a{id}.html
-    if (/-c\d+a\d+\.html$/i.test(articleSlug)) {
-        return `/${category.slug}/${articleSlug}`;
-    }
-
-    return null;
-}
-
-function ArticleItem({ article, category, featured = false }) {
-    const articlePath = getArticlePath(article, category);
-
-    const content = (
-        <>
-            {article.image && (
-                <img
-                    className="category-article__image"
-                    src={article.image}
-                    alt={article.title}
-                    loading="lazy"
-                />
-            )}
-
-            <div className="category-article__content">
-                <h2>{article.title}</h2>
-
-                {article.summary && (
-                    <p>{article.summary}</p>
-                )}
-
-                <time>{formatDate(article.pubDate)}</time>
-            </div>
-        </>
-    );
-
-    return (
-        <article
-            className={`category-article ${
-                featured ? "category-article--featured" : ""
-            }`}
-        >
-            {articlePath ? (
-                <Link
-                    to={articlePath}
-                    state={{ article }}
-                    className="category-article__link"
-                >
-                    {content}
-                </Link>
-            ) : (
-                <a
-                    href={article.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="category-article__link"
-                >
-                    {content}
-                </a>
-            )}
-        </article>
-    );
-}
+const PAGE_SIZE = 10;
 
 export default function CategoryPage() {
     const location = useLocation();
+    const category = getCategoryByPath(location.pathname.replace(/\/$/, ""));
 
-    const currentPath = location.pathname.replace(/\/$/, "");
-    const category = getCategoryByPath(currentPath);
+    const dispatch = useDispatch();
+    const byFeed = useSelector((s) => s.feed.byFeed);
 
-    const [articles, setArticles] = useState([]);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
+    const feeds = useMemo(
+        () =>
+            category
+                ? [category.feed, ...(category.relatedFeeds || [])].filter(Boolean)
+                : [],
+        [category]
+    );
 
-    const feeds = useMemo(() => {
-        if (!category) return [];
+    // Cột phải: tin trong ngày (trang Tin tức thì hiện Bóng đá để khỏi trùng)
+    const isNews = category?.feed === "tintuctrongngay";
+    const sidebar = useFeed(isNews ? "bongda" : "tintuctrongngay");
 
-        return [
-            category.feed,
-            ...(category.relatedFeeds || []),
-        ].filter(Boolean);
-    }, [category]);
+    // Số tin đang hiện, tính riêng cho từng chuyên mục
+    const [more, setMore] = useState({ id: null, count: PAGE_SIZE });
+
+    const loadAll = useCallback(() => {
+        feeds.forEach((feed) => dispatch(loadFeed(feed)));
+    }, [feeds, dispatch]);
 
     useEffect(() => {
-        if (!category) return;
-
-        let cancelled = false;
-
-        async function loadArticles() {
-            setLoading(true);
-            setError("");
-            setArticles([]);
-
-            if (feeds.length === 0) {
-                setLoading(false);
-                return;
-            }
-
-            try {
-                const results = await Promise.allSettled(
-                    feeds.map((feed) => fetchFeed(feed))
-                );
-
-                if (cancelled) return;
-
-                const successfulResults = results
-                    .filter((result) => result.status === "fulfilled")
-                    .flatMap((result) => result.value);
-
-                if (successfulResults.length === 0) {
-                    throw new Error("Không thể tải dữ liệu RSS.");
-                }
-
-                const uniqueArticles = Array.from(
-                    new Map(
-                        successfulResults
-                            .filter((article) => article.title && article.url)
-                            .map((article) => [
-                                article.url,
-                                article,
-                            ])
-                    ).values()
-                );
-
-                uniqueArticles.sort((a, b) => {
-                    return (
-                        new Date(b.pubDate || 0).getTime() -
-                        new Date(a.pubDate || 0).getTime()
-                    );
-                });
-
-                setArticles(uniqueArticles);
-            } catch (err) {
-                if (!cancelled) {
-                    setError(err.message || "Đã xảy ra lỗi khi tải tin tức.");
-                }
-            } finally {
-                if (!cancelled) {
-                    setLoading(false);
-                }
-            }
-        }
-
-        loadArticles();
-
-        return () => {
-            cancelled = true;
-        };
-    }, [category, feeds]);
+        loadAll();
+    }, [loadAll]);
 
     if (!category) {
-        return (
-            <main className="category-page">
-                <h1>Không tìm thấy chuyên mục</h1>
-                <p>Đường dẫn: {currentPath}</p>
-            </main>
-        );
+        return <NotFoundPage />;
     }
 
-    const featuredArticle = articles[0];
-    const latestArticles = articles.slice(1);
+    // Gộp tin của các feed, bỏ bài trùng, mới nhất lên đầu
+    const entries = feeds.map((feed) => byFeed[feed]);
+    const articles = [
+        ...new Map(
+            entries
+                .flatMap((entry) => entry?.data ?? [])
+                .filter((article) => article.title && article.url)
+                .map((article) => [article.url, article])
+        ).values(),
+    ].sort((a, b) => new Date(b.pubDate || 0) - new Date(a.pubDate || 0));
+
+    const loading = entries.some((entry) => !entry || entry.status === "loading");
+    const failed =
+        entries.length > 0 && entries.every((entry) => entry?.status === "error");
+
+    const [first, ...others] = articles;
+    const side = others.slice(0, 3);
+    const rest = others.slice(3);
+    const count = more.id === category.id ? more.count : PAGE_SIZE;
 
     return (
-        <main className="category-page">
-            <header className="category-page__header">
-                <h1>{category.name}</h1>
-            </header>
+        <div className="category-page">
+            <SectionTitle title={category.name} />
 
-            {loading && (
+            {!first && loading && <Loading />}
+
+            {!first && failed && <ErrorBox onRetry={loadAll} />}
+
+            {!first && !loading && !failed && (
                 <p className="category-page__message">
-                    Đang tải tin tức...
+                    Chưa có dữ liệu cho chuyên mục này.
                 </p>
             )}
 
-            {error && (
-                <div className="category-page__message category-page__message--error">
-                    <p>{error}</p>
-                    <button onClick={() => window.location.reload()}>
-                        Tải lại trang
-                    </button>
-                </div>
-            )}
-
-            {!loading && !error && articles.length === 0 && (
-                <p className="category-page__message">
-                    Chưa có dữ liệu tin tức cho chuyên mục này.
-                </p>
-            )}
-
-            {featuredArticle && (
-                <section className="category-page__section">
-                    <h2 className="category-page__section-title">
-                        Tin nổi bật
-                    </h2>
-
-                    <ArticleItem
-                        article={featuredArticle}
-                        category={category}
-                        featured
+            {first && (
+                <section className="category-page__top">
+                    <ArticleCard
+                        article={first}
+                        variant="overlay"
+                        showSummary
+                        showCategory={false}
                     />
-                </section>
-            )}
 
-            {latestArticles.length > 0 && (
-                <section className="category-page__section">
-                    <h2 className="category-page__section-title">
-                        Tin mới nhất
-                    </h2>
-
-                    <div className="category-page__list">
-                        {latestArticles.map((article) => (
-                            <ArticleItem
-                                key={article.id || article.url}
+                    <div className="category-page__side">
+                        {side.map((article) => (
+                            <ArticleCard
+                                key={article.url}
                                 article={article}
-                                category={category}
+                                variant="horizontal"
+                                size="sm"
+                                showCategory={false}
                             />
                         ))}
                     </div>
                 </section>
             )}
-        </main>
+
+            {rest.length > 0 && (
+                <div className="category-page__body">
+                    <section>
+                        <SectionTitle title="Tin mới nhất" size="md" />
+
+                        <div className="category-page__list">
+                            {rest.slice(0, count).map((article) => (
+                                <ArticleCard
+                                    key={article.url}
+                                    article={article}
+                                    variant="horizontal"
+                                    showSummary
+                                    showCategory={false}
+                                />
+                            ))}
+                        </div>
+
+                        {count < rest.length && (
+                            <button
+                                type="button"
+                                className="category-page__more"
+                                onClick={() =>
+                                    setMore({ id: category.id, count: count + PAGE_SIZE })
+                                }
+                            >
+                                Xem thêm
+                            </button>
+                        )}
+                    </section>
+
+                    <SidebarList
+                        title={isNews ? "Bóng đá" : "Tin trong ngày"}
+                        articles={sidebar.data}
+                    />
+                </div>
+            )}
+        </div>
     );
 }
