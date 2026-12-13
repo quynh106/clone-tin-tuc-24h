@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link,NavLink, useNavigate } from "react-router-dom";
 import { CATEGORIES } from "../../config/categories";
 import "./Header.css";
 import AccountMenu from "../auth/AccountMenu";
@@ -81,13 +81,13 @@ export default function Header() {
 
           <div className="header-category-list">
             {CATEGORIES.map((category) => (
-              <Link
-                key={category.id}
-                to={category.path}
-                className="header-category-link"
-              >
-                {category.name}
-              </Link>
+                <NavLink
+                    key={category.id}
+                    to={category.path}
+                    className="header-category-link"
+                >
+                  {category.name}
+                </NavLink>
             ))}
           </div>
         </div>

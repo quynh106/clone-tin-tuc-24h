@@ -237,6 +237,12 @@
   color: #e8f5d8;
 }
 
+/* Chuyên mục đang xem */
+.header-category-link.active {
+  color: #ffffff;
+  box-shadow: inset 0 -3px 0 #ffffff;
+}
+
 /* =========================
    TABLET
 ========================= */
@@ -282,8 +288,7 @@
   }
 
   .header-top__divider,
-  .header-utilities,
-  .header-login {
+  .header-utilities {
     display: none;
   }
 
